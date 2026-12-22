@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --page: #f6f7f7;
+  --surface: #ffffff;
+  --subtle: #eef1f0;
+  --line: #e1e5e4;
+  --control: #87908d;
+  --ink: #17201d;
+  --muted: #5c6663;
+  --brand: #0f5c4a;
+  --brand-hover: #0b4a3b;
+  --on-brand: #ffffff;
+  --danger: #b92c2d;
+  --good: #006c10;
+  --chart: #257de0;
+  --chart-soft: #9dc8f7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0d0c;
+    --surface: #191919;
+    --subtle: #262928;
+    --line: #303433;
+    --control: #737b78;
+    --ink: #efefef;
+    --muted: #a3a9a7;
+    --brand: #58bfa2;
+    --brand-hover: #74cfb5;
+    --on-brand: #08130f;
+    --danger: #f58283;
+    --good: #53c556;
+    --chart: #338ced;
+    --chart-soft: #1757ac;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-on-brand enabled:hover:bg-brand-hover;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-surface text-ink enabled:hover:bg-subtle;
+  }
+  .icon-btn {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-muted transition-colors enabled:hover:bg-subtle enabled:hover:text-ink disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  /* 16px text on small screens stops iOS zooming in on focus. */
+  .field {
+    @apply block h-10 w-full min-w-0 rounded-lg border border-control bg-surface px-3 text-base text-ink placeholder:text-muted aria-[invalid=true]:border-danger sm:text-sm;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
