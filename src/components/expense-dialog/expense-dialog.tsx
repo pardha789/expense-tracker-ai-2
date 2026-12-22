@@ -5,9 +5,9 @@ import { formatDate, todayISO } from "@/lib/dates";
 import { centsToDecimal, formatCents } from "@/lib/money";
 import { CATEGORIES, type Expense } from "@/lib/types";
 import { MAX_DESCRIPTION, validateExpense, type FormValues } from "@/lib/validation";
-import { useExpenses } from "./expenses-provider";
-import { Icon } from "./icons";
-import { useUI } from "./ui-provider";
+import { useExpenses } from "../expenses-provider";
+import { Icon } from "../icons";
+import { useUI } from "../ui-provider";
 
 const FIELD_ORDER = ["amount", "description", "category", "date"] as const;
 

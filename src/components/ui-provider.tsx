@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import type { Expense } from "@/lib/types";
-import { ExpenseDialog } from "./expense-dialog";
+import { ExpenseDialog } from "./expense-dialog/expense-dialog";
 import { Icon } from "./icons";
 
 interface Toast {

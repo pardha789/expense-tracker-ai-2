@@ -13,10 +13,10 @@ import {
 } from "@/lib/expenses";
 import { formatCents } from "@/lib/money";
 import { CATEGORIES, type Expense } from "@/lib/types";
-import { useExpenses } from "./expenses-provider";
-import { Icon } from "./icons";
-import { EmptyState, LoadingState } from "./states";
-import { useUI } from "./ui-provider";
+import { useExpenses } from "../expenses-provider";
+import { Icon } from "../icons";
+import { EmptyState, LoadingState } from "../states";
+import { useUI } from "../ui-provider";
 
 const PAGE_SIZE = 50;
 

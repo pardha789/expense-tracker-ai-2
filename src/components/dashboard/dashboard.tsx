@@ -11,10 +11,10 @@ import {
   type MonthSummary,
 } from "@/lib/expenses";
 import { formatCents } from "@/lib/money";
-import { useExpenses } from "./expenses-provider";
-import { Icon } from "./icons";
-import { MonthlyChart } from "./monthly-chart";
-import { EmptyState, LoadingState } from "./states";
+import { useExpenses } from "../expenses-provider";
+import { Icon } from "../icons";
+import { MonthlyChart } from "../monthly-chart/monthly-chart";
+import { EmptyState, LoadingState } from "../states";
 
 export function Dashboard() {
   const { status, expenses } = useExpenses();
