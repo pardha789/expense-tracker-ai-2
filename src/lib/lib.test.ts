@@ -129,9 +129,9 @@ describe("csv", () => {
       expense({ description: "=1+1" }),
     ]);
     expect(csv).toBe(
-      "Date,Description,Category,Amount\r\n" +
-        '2026-03-10,"Tea, ""large""",Food,10.00\r\n' +
-        "2026-03-10,'=1+1,Food,10.00\r\n",
+      "Date,Category,Amount,Description\r\n" +
+        '2026-03-10,Food,10.00,"Tea, ""large"""\r\n' +
+        "2026-03-10,Food,10.00,'=1+1\r\n",
     );
   });
 });

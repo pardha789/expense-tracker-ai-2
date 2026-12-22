@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { downloadCsv, expensesToCsv } from "@/lib/csv";
 import { addMonths, formatDate, formatMonth, monthOf, todayISO } from "@/lib/dates";
 import {
   monthlyTotals,
@@ -36,11 +37,15 @@ function DashboardContent() {
     "newest",
   ).slice(0, 5);
 
+  const handleExport = () => {
+    downloadCsv(`expenses-${today}.csv`, expensesToCsv(sortExpenses(expenses, "newest")));
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold">{formatMonth(selected)}</h1>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           {!isCurrent && (
             <button
               type="button"
@@ -66,6 +71,10 @@ function DashboardContent() {
             onClick={() => setSelected(addMonths(selected, 1))}
           >
             <Icon name="right" />
+          </button>
+          <button type="button" className="btn-secondary sm:ml-2" onClick={handleExport}>
+            <Icon name="download" />
+            Export Data
           </button>
         </div>
       </div>

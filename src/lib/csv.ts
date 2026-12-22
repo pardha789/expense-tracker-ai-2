@@ -9,9 +9,9 @@ function cell(value: string): string {
 
 export function expensesToCsv(expenses: Expense[]): string {
   const rows = expenses.map((e) =>
-    [e.date, cell(e.description), e.category, centsToDecimal(e.amountCents)].join(","),
+    [e.date, e.category, centsToDecimal(e.amountCents), cell(e.description)].join(","),
   );
-  return ["Date,Description,Category,Amount", ...rows].join("\r\n") + "\r\n";
+  return ["Date,Category,Amount,Description", ...rows].join("\r\n") + "\r\n";
 }
 
 export function downloadCsv(filename: string, csv: string): void {
