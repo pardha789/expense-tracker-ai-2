@@ -4,11 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture
 
-Next.js 14 App Router app with no backend: both routes (`/`, `/expenses`) are static shells around client components, and all data is in localStorage.
+Next.js 14 App Router app with no backend: every route (`/`, `/expenses`, `/cloud`, `/shared`) is a static shell around client components, and all data is in localStorage.
 
 - `src/lib/` is pure, framework-free logic (filtering, summaries, validation, CSV, storage). Unit tests cover only this layer. Functions take `today` as an argument instead of reading the clock.
 - `ExpensesProvider` owns the data. Every change goes through its `commit`, which re-reads localStorage, applies the change, saves, and only then updates React state. That order keeps multiple tabs consistent and means a failed save changes nothing. Mutations return `false` on failure, and callers must show it.
 - `UIProvider` owns the single add/edit dialog (`openForm(expense?)`) and the toast (`notify`). It sits inside `ExpensesProvider` because the dialog saves expenses.
+- `CloudProvider` owns `/cloud` settings and export history under a separate storage key, with the same `commit` pattern. It wraps every page because it also runs due schedules. Downloads and share links are real; email and the connected services are simulated (`isSimulated`), and the UI must keep saying so.
+- A job's progress is computed from `startedAt` (`jobStage`), never stored. Its `fingerprint` is compared with a freshly built report to show what is out of date.
+- `/shared` shows a report decoded from the URL fragment. That input is untrusted: `decodeShare` checks every field. A changed payload format needs a new version number, or old links break.
 
 ## Invariants
 

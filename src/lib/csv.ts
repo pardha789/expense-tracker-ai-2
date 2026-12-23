@@ -7,11 +7,14 @@ function cell(value: string): string {
   return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
+export const rowsToCsv = (rows: string[][]): string =>
+  rows.map((row) => row.map(cell).join(",")).join("\r\n") + "\r\n";
+
 export function expensesToCsv(expenses: Expense[]): string {
-  const rows = expenses.map((e) =>
-    [e.date, cell(e.description), e.category, centsToDecimal(e.amountCents)].join(","),
-  );
-  return ["Date,Description,Category,Amount", ...rows].join("\r\n") + "\r\n";
+  return rowsToCsv([
+    ["Date", "Description", "Category", "Amount"],
+    ...expenses.map((e) => [e.date, e.description, e.category, centsToDecimal(e.amountCents)]),
+  ]);
 }
 
 export function downloadCsv(filename: string, csv: string): void {

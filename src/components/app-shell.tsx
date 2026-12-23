@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { isSample } from "@/lib/sample-data";
+import { useCloud } from "./cloud/cloud-provider";
 import { useExpenses } from "./expenses-provider";
 import { Icon } from "./icons";
 import { useUI } from "./ui-provider";
@@ -11,12 +12,16 @@ import { useUI } from "./ui-provider";
 const NAV = [
   { href: "/", label: "Dashboard" },
   { href: "/expenses", label: "Expenses" },
+  { href: "/cloud", label: "Cloud" },
 ];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { status } = useExpenses();
+  const { busy } = useCloud();
   const { openForm } = useUI();
+  // Shared reports open for people who may not use the app, so they get no app controls.
+  const isShared = pathname === "/shared";
 
   return (
     <>
@@ -26,34 +31,43 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-on-brand">
               <Icon name="logo" />
             </span>
-            <span className="hidden sm:inline">Expense Tracker</span>
+            <span className={isShared ? "" : "hidden sm:inline"}>Expense Tracker</span>
           </div>
-          <nav aria-label="Main" className="flex gap-1">
-            {NAV.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={pathname === href ? "page" : undefined}
-                className="flex h-10 items-center rounded-lg px-3 text-sm font-medium text-muted transition-colors hover:text-ink aria-[current=page]:bg-subtle aria-[current=page]:text-ink"
+          {!isShared && (
+            <>
+              <nav aria-label="Main" className="flex gap-1">
+                {NAV.map(({ href, label }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={pathname === href ? "page" : undefined}
+                    className="flex h-10 items-center rounded-lg px-2 text-sm font-medium text-muted transition-colors sm:px-3 hover:text-ink aria-[current=page]:bg-subtle aria-[current=page]:text-ink"
+                  >
+                    {label}
+                    {href === "/cloud" && busy && (
+                      <span className="ml-1.5 h-2 w-2 animate-pulse rounded-full bg-brand">
+                        <span className="sr-only">Export in progress</span>
+                      </span>
+                    )}
+                  </Link>
+                ))}
+              </nav>
+              <button
+                type="button"
+                className="btn-primary ml-auto px-3 sm:px-4"
+                disabled={status !== "ready"}
+                aria-label="Add expense"
+                onClick={() => openForm()}
               >
-                {label}
-              </Link>
-            ))}
-          </nav>
-          <button
-            type="button"
-            className="btn-primary ml-auto px-3 sm:px-4"
-            disabled={status !== "ready"}
-            aria-label="Add expense"
-            onClick={() => openForm()}
-          >
-            <Icon name="plus" />
-            <span className="hidden sm:inline">Add expense</span>
-          </button>
+                <Icon name="plus" />
+                <span className="hidden sm:inline">Add expense</span>
+              </button>
+            </>
+          )}
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 pb-24 pt-6 sm:px-6 sm:pt-8">
-        <Notices />
+        {!isShared && <Notices />}
         {children}
       </main>
     </>

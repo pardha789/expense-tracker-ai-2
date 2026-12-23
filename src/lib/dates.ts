@@ -31,6 +31,9 @@ export function addDays(iso: string, days: number): string {
   return toISODate(d);
 }
 
+/** 0 is Sunday. */
+export const weekday = (iso: string) => parse(iso).getDay();
+
 export const monthOf = (iso: string) => iso.slice(0, 7);
 
 export function addMonths(month: string, count: number): string {

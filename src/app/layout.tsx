@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
+import { CloudProvider } from "@/components/cloud/cloud-provider";
 import { ExpensesProvider } from "@/components/expenses-provider";
 import { UIProvider } from "@/components/ui-provider";
 import "./globals.css";
@@ -15,9 +16,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body>
         <ExpensesProvider>
-          <UIProvider>
-            <AppShell>{children}</AppShell>
-          </UIProvider>
+          <CloudProvider>
+            <UIProvider>
+              <AppShell>{children}</AppShell>
+            </UIProvider>
+          </CloudProvider>
         </ExpensesProvider>
       </body>
     </html>
