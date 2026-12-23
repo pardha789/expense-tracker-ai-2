@@ -6,9 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Next.js 14 App Router app with no backend: both routes (`/`, `/expenses`) are static shells around client components, and all data is in localStorage.
 
-- `src/lib/` is pure, framework-free logic (filtering, summaries, validation, CSV, storage). Unit tests cover only this layer. Functions take `today` as an argument instead of reading the clock.
+- `src/lib/` is pure, framework-free logic (filtering, summaries, validation, CSV, export, storage). Unit tests cover only this layer. Functions take `today` as an argument instead of reading the clock.
 - `ExpensesProvider` owns the data. Every change goes through its `commit`, which re-reads localStorage, applies the change, saves, and only then updates React state. That order keeps multiple tabs consistent and means a failed save changes nothing. Mutations return `false` on failure, and callers must show it.
-- `UIProvider` owns the single add/edit dialog (`openForm(expense?)`) and the toast (`notify`). It sits inside `ExpensesProvider` because the dialog saves expenses.
+- `UIProvider` owns the single add/edit dialog (`openForm(expense?)`) and the toast (`notify`). It also owns the export drawer (`openExport(initial?)`). It sits inside `ExpensesProvider` because the dialog saves expenses.
+- `src/lib/export/` builds exports. `planExport` decides the rows, totals and filename, and both the preview and the file use its result, so they can't disagree. `FORMATS` is the registry of file formats. jsPDF is imported inside `renderPdf` so it loads only when someone exports a PDF; keep it out of static imports.
 
 ## Invariants
 

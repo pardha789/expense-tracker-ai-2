@@ -73,6 +73,16 @@
   .label {
     @apply mb-1.5 block text-sm font-medium;
   }
+  .export-drawer[open] {
+    animation: slide-in 200ms ease-out;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(2rem);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

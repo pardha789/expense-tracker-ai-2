@@ -15,6 +15,7 @@ import { useExpenses } from "../expenses-provider";
 import { Icon } from "../icons";
 import { MonthlyChart } from "../monthly-chart/monthly-chart";
 import { EmptyState, LoadingState } from "../states";
+import { useUI } from "../ui-provider";
 
 export function Dashboard() {
   const { status, expenses } = useExpenses();
@@ -25,6 +26,7 @@ export function Dashboard() {
 
 function DashboardContent() {
   const { expenses } = useExpenses();
+  const { openExport } = useUI();
   const today = todayISO();
   const currentMonth = monthOf(today);
   const [selected, setSelected] = useState(currentMonth);
@@ -40,7 +42,7 @@ function DashboardContent() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold">{formatMonth(selected)}</h1>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           {!isCurrent && (
             <button
               type="button"
@@ -66,6 +68,10 @@ function DashboardContent() {
             onClick={() => setSelected(addMonths(selected, 1))}
           >
             <Icon name="right" />
+          </button>
+          <button type="button" className="btn-secondary sm:ml-2" onClick={() => openExport()}>
+            <Icon name="download" />
+            Export
           </button>
         </div>
       </div>

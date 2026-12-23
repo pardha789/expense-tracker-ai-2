@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { downloadCsv, expensesToCsv } from "@/lib/csv";
-import { addDays, addMonths, formatDate, monthOf, todayISO } from "@/lib/dates";
+import { datePresets, formatDate, todayISO } from "@/lib/dates";
 import {
   filterExpenses,
   NO_FILTERS,
@@ -20,22 +19,6 @@ import { useUI } from "../ui-provider";
 
 const PAGE_SIZE = 50;
 
-function datePresets(today: string) {
-  const month = monthOf(today);
-  return [
-    { label: "All time", from: "", to: "" },
-    { label: "This month", from: `${month}-01`, to: today },
-    {
-      label: "Last month",
-      from: `${addMonths(month, -1)}-01`,
-      to: addDays(`${month}-01`, -1),
-    },
-    { label: "Last 30 days", from: addDays(today, -29), to: today },
-    { label: "Last 90 days", from: addDays(today, -89), to: today },
-    { label: "This year", from: `${today.slice(0, 4)}-01-01`, to: today },
-  ];
-}
-
 export function ExpenseList() {
   const { status, expenses } = useExpenses();
   if (status === "loading") return <LoadingState />;
@@ -45,7 +28,7 @@ export function ExpenseList() {
 
 function ExpenseListContent() {
   const { expenses, remove, restore } = useExpenses();
-  const { openForm, notify } = useUI();
+  const { openForm, openExport, notify } = useUI();
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [sort, setSort] = useState<Sort>("newest");
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -79,8 +62,8 @@ function ExpenseListContent() {
   };
 
   const handleExport = () => {
-    downloadCsv(`expenses-${today}.csv`, expensesToCsv(visible));
-    notify(`Exported ${visible.length} ${visible.length === 1 ? "expense" : "expenses"}`);
+    const { category, ...rest } = filters;
+    openExport({ ...rest, sort, ...(category && { categories: [category] }) });
   };
 
   return (
@@ -90,11 +73,10 @@ function ExpenseListContent() {
         <button
           type="button"
           className="btn-secondary"
-          disabled={visible.length === 0}
           onClick={handleExport}
         >
           <Icon name="download" />
-          Export CSV
+          Export
         </button>
       </div>
 

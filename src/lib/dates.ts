@@ -58,3 +58,20 @@ export function formatMonth(month: string, style: "long" | "short" = "long"): st
     style === "long" ? { month: "long", year: "numeric" } : { month: "short" },
   );
 }
+
+/** Common date ranges. An empty bound means no limit. */
+export function datePresets(today: string) {
+  const month = monthOf(today);
+  return [
+    { label: "All time", from: "", to: "" },
+    { label: "This month", from: `${month}-01`, to: today },
+    {
+      label: "Last month",
+      from: `${addMonths(month, -1)}-01`,
+      to: addDays(`${month}-01`, -1),
+    },
+    { label: "Last 30 days", from: addDays(today, -29), to: today },
+    { label: "Last 90 days", from: addDays(today, -89), to: today },
+    { label: "This year", from: `${today.slice(0, 4)}-01-01`, to: today },
+  ];
+}
